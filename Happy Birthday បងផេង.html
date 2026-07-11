@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<style>
+    *{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:linear-gradient(45deg,#ff1493,#ff00aa,#ff4dd2);
+
+font-family:Arial;
+overflow:hidden;
+
+}
+
+.card{
+
+width:420px;
+height:550px;
+
+background:white;
+
+border-radius:20px;
+
+position:relative;
+
+overflow:hidden;
+
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+
+}
+
+.small{
+
+margin-top:25px;
+
+text-align:center;
+
+color:#d67;
+
+font-size:15px;
+
+}
+
+.cake{
+
+font-size:70px;
+
+position:absolute;
+
+left:50%;
+
+top:60px;
+
+transform:translateX(-50%);
+
+animation:jump 2s infinite;
+
+}
+
+@keyframes jump{
+
+50%{
+
+transform:translate(-50%,-10px);
+
+}
+
+}
+
+.happy{
+
+position:absolute;
+
+width:100%;
+
+top:170px;
+
+text-align:center;
+
+font-size:60px;
+
+color:#444;
+
+animation:fade 2s;
+
+}
+
+.age{
+
+position:absolute;
+
+width:100%;
+
+top:250px;
+
+text-align:center;
+
+font-size:90px;
+
+color:#ff4f95;
+
+font-weight:bold;
+
+text-shadow:0 0 20px pink;
+
+animation:zoom 2s;
+
+}
+
+.birth{
+
+position:absolute;
+
+width:100%;
+
+top:360px;
+
+text-align:center;
+
+font-size:55px;
+
+color:#555;
+
+animation:fade 3s;
+
+}
+
+.balloon{
+
+position:absolute;
+
+font-size:45px;
+
+animation:float 4s infinite;
+
+}
+
+.b1{
+
+left:25px;
+top:180px;
+
+}
+
+.b2{
+
+right:25px;
+top:170px;
+
+}
+
+.b3{
+
+left:80px;
+top:80px;
+
+}
+
+.b4{
+
+right:80px;
+top:90px;
+
+}
+
+@keyframes float{
+
+50%{
+
+transform:translateY(-20px);
+
+}
+
+}
+
+@keyframes zoom{
+
+0%{
+
+transform:scale(.1);
+
+opacity:0;
+
+}
+
+100%{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+}
+
+@keyframes fade{
+
+0%{
+
+opacity:0;
+
+}
+
+100%{
+
+opacity:1;
+
+}
+
+}
+
+/* Confetti */
+
+.confetti{
+
+position:absolute;
+
+width:8px;
+
+height:8px;
+
+border-radius:50%;
+
+animation:fall linear forwards;
+
+}
+
+@keyframes fall{
+
+0%{
+
+transform:translateY(-20px);
+
+}
+
+100%{
+
+transform:translateY(700px);
+
+}
+
+}
+</style>
+<body>
+
+<div class="card">
+
+    <h4 class="small">For the love of my life ❤️</h4>
+
+    <div class="cake"><img src="photo_2026-07-10_20-43-06.jpg" alt=""></div>
+
+    <h1 class="happy">Happy</h1>
+
+    <h1 class="age">26th</h1>
+
+    <h1 class="birth">Birthday!</h1>
+
+    <div class="balloon b1">🎈</div>
+    <div class="balloon b2">🎈</div>
+    <div class="balloon b3">🎈</div>
+    <div class="balloon b4">🎈</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+<script>
+    function createConfetti(){
+
+const conf=document.createElement("div");
+
+conf.className="confetti";
+
+conf.style.left=Math.random()*100+"vw";
+
+conf.style.background=
+`hsl(${Math.random()*360},100%,50%)`;
+
+conf.style.animationDuration=
+2+Math.random()*3+"s";
+
+document.body.appendChild(conf);
+
+setTimeout(()=>{
+
+conf.remove();
+
+},5000);
+
+}
+
+setInterval(createConfetti,150);
+</script>
+</html>
